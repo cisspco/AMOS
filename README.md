@@ -1,31 +1,49 @@
-# AMOS IOC Repository
+# AMOS / Atomic macOS Stealer — IOC Tracker
 
-**Last updated:** 2026-11-30 UTC  
-**Verified domains:** 148 | **Verified IPs:** 9 | **Verified SHA-256:** 5  
-**Unverified domains:** 39 | **Unverified IPs:** 26 | **Unverified hashes:** 5 (3 SHA-256 + 2 MD5)
+**Last updated:** 2026-12-01 UTC (automated daily snapshot)
+
+## Counts
+| Category | Verified | Unverified |
+|---|---|---|
+| Domains | 148 | 39 |
+| IPs | 9 | 26 |
+| SHA-256 hashes | 5 | 3 |
+| MD5 hashes | 0 | 2 |
+| **Total** | **162** | **70** |
 
 ## Blocklist Files
 
-| File | Description | Firewall-safe? |
-|------|-------------|----------------|
-| `blocklists/domains.txt` | Verified AMOS C2/delivery domains (un-defanged, sorted) | YES |
-| `blocklists/ips.txt` | Verified AMOS C2 IPs (un-defanged, sorted) | YES |
-| `blocklists/unverified-domains.txt` | Unverified/snippet-only domains | Review before use |
-| `blocklists/unverified-ips.txt` | Unverified/snippet-only IPs | Review before use |
+> **Only `blocklists/domains.txt` and `blocklists/ips.txt` are safe to feed directly into a firewall or DNS sinkhole.** These contain only verified indicators confirmed by successfully fetched vendor reports.
 
-**`blocklists/domains.txt` and `blocklists/ips.txt` are the only files safe to feed directly into a firewall or DNS sinkhole.** The unverified files contain indicators sourced only from search snippets or blocked reports; treat them as leads requiring further validation.
+| File | Description |
+|---|---|
+| [`blocklists/domains.txt`](blocklists/domains.txt) | Verified domains — firewall/DNS-safe |
+| [`blocklists/ips.txt`](blocklists/ips.txt) | Verified IPs — firewall-safe |
+| [`blocklists/unverified-domains.txt`](blocklists/unverified-domains.txt) | Unverified domains (search snippets only, treat with caution) |
+| [`blocklists/unverified-ips.txt`](blocklists/unverified-ips.txt) | Unverified IPs (search snippets only, treat with caution) |
 
-## Blocklist URLs (raw, for firewall import)
+## Raw Blocklist URLs (for firewall/SIEM import)
 
-- Verified domains: `https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/domains.txt`
-- Verified IPs: `https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/ips.txt`
-- Unverified domains: `https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/unverified-domains.txt`
-- Unverified IPs: `https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/unverified-ips.txt`
+```
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/domains.txt
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/ips.txt
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/unverified-domains.txt
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/unverified-ips.txt
+```
 
-## Snapshots
+## Latest Snapshot
 
-Daily IOC reports (Korean, defanged) are in `snapshots/`. The most recent snapshot is always at `latest.md`.
+See [`latest.md`](latest.md) for the full current snapshot with defanged IOCs, evidence levels, campaign summaries, and source attribution.
+
+Historical snapshots are in [`snapshots/`](snapshots/).
 
 ## About
 
-This repository tracks Atomic macOS Stealer (AMOS) infrastructure for defensive blocking purposes. All IOCs are sourced from public threat intelligence reports. Blocklists are cumulative — entries are only removed when a source confirms sinkhole or takedown.
+This repository tracks infrastructure associated with **AMOS (Atomic macOS Stealer)** and its variants for defensive blocking purposes. All indicators are sourced from public vendor threat intelligence reports.
+
+- **Verified** indicators appeared in the body of a successfully fetched vendor report.
+- **Unverified** indicators (⚠️) came only from search result snippets or reports whose fetch was blocked by the egress proxy. Do not feed these directly into production blocklists without additional validation.
+
+IOCs marked 🔥 were observed in reports dated within 7 days of the snapshot date.
+
+Automated daily runs search for new AMOS activity and update the lists cumulatively. Entries are never removed unless a successfully fetched source explicitly reports the infrastructure as sinkholed or taken down.
