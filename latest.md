@@ -1,9 +1,9 @@
-# AMOS IOC Snapshot — 2026-12-01 UTC
+# AMOS IOC Snapshot — 2026-12-02 UTC
 
 ## 수집 상태
-- 페치 성공: https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/
-- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, techcommunity.microsoft.com, moonlock.com, blog.report-uri.com, www.sophos.com, www.catonetworks.com, www.darktrace.com, www.broadcom.com, aviatrix.ai
-- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 70개 (도메인 39 + IP 26 + SHA-256 3 + MD5 2)
+- 페치 성공: 없음
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, techcommunity.microsoft.com, www.trendmicro.com, ransom-isac.org, www.cyera.com, f4n6.co.uk, pcapai.com, mallory.ai, www.catonetworks.com
+- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 71개 (도메인 40 + IP 26 + SHA-256 3 + MD5 2)
 
 ## 활성 C2 도메인 (148)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
@@ -196,12 +196,13 @@
 - `~/Library/Caches/com.apple.trustd/com.apple.periodic` ⚠️ (미검증) — ClickFix AMOS 로더 은닉 지속성 경로 (blog.report-uri.com 검색 스니펫 — 페치 차단)
 - `/var/db/.d87352f2` ⚠️ (미검증) — AMOS ClickFix 캠페인 마커 파일 (ransom-isac.org 검색 스니펫 — 페치 차단)
 
-## 미검증 도메인 (39) ⚠️
+## 미검증 도메인 (40) ⚠️
 - alliai[.]com ⚠️ (미검증) — Microsoft DEX 관측: AMOS 가짜 AI 도구 리디렉션 체인 경유 도메인, alli-ai[.]pro와 함께 사용 (Microsoft/techcommunity 검색 스니펫 — 2026-01)
 - amos-malware[.]ru ⚠️ (미검증) — Moonlock 분석: AMOS 하드코딩 유출 도메인, /sendlog POST (검색 스니펫 — moonlock.com 페치 차단)
 - analyticshore[.]icu ⚠️ (미검증) — ClickFix AMOS 로더 배포 도메인, 2026-07~09 캠페인 운영 (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- applemacios[.]com ⚠️ (미검증) — AMOS 가짜 macOS 도구 사이트, /getrur/install.sh 스크립트 호스팅 (CloudSEK 검색 스니펫 — 페치 차단)
 - apparatinpi22[.]life ⚠️ (미검증) — ClickFix AMOS 로더 배포 도메인, 2026-09 이후 도메인 순환 (blog.report-uri.com 검색 스니펫 — 페치 차단)
+- applemacios[.]com ⚠️ (미검증) — AMOS 가짜 macOS 도구 사이트, /getrur/install.sh 스크립트 호스팅 (CloudSEK 검색 스니펫 — 페치 차단)
+- aspencore18[.]com ⚠️ (미검증) — Cato CTRL: Codex 위장 ClickFix AMOS 페이로드 서버, /curl/0v95mzh95/ 경로 호스팅 (catonetworks.com 검색 스니펫 — 페치 차단)
 - atomicsec[.]ru ⚠️ (미검증) — AMOS 관련 도메인 Q2 2025 보고 (Freemindtronic 검색 스니펫)
 - bduwih8[.]pro ⚠️ (미검증) — Darktrace 관측 DGA-스타일 AMOS C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
 - bestbuydomain[.]com ⚠️ (미검증) — Odyssey/AMOS C2 관련 공격자 통제 인프라 (Mallory.ai 검색 스니펫)
@@ -271,10 +272,13 @@
 악성 AI 에이전트 마켓플레이스(OpenClaw/ClawHub) 스킬 패키지를 통해 AMOS 배포 지속. 2026-11-19 OpenSourceMalware.com 최신 활동 보고에서 socifiapp[.]com(탈취 데이터 수신), custom-registry[.]com 및 vorderingenonline[.]com(관련 인프라) 신규 식별. 개발자·AI 사용자 자격증명 탈취 목적. Cyera(2026-11-03)가 주요 C2 IP 91.92.242[.]30 보고. Trend Micro가 OpenClaw를 악용한 AMOS 배포 캠페인 보고.
 
 ### AMOS ClickFix 은폐 캠페인 (2026-07-28~2026-08) [검증]
-Microsoft가 2026-08-05 분석. 서버측 브라우저 지문 인식(WebGL GPU 탐지)으로 자동화 분석 도구에는 미끼를 제공하고 실제 macOS 타겟에만 페이로드 전달. 1,650개 이상의 침해된 WordPress 사이트와 154개 순환 C2 호스트명 활용. AMOS 및 MacSync 배포. (이번 실행 성공적 재페치 확인)
+Microsoft가 2026-08-05 분석. 서버측 브라우저 지문 인식(WebGL GPU 탐지)으로 자동화 분석 도구에는 미끼를 제공하고 실제 macOS 타겟에만 페이로드 전달. 1,650개 이상의 침해된 WordPress 사이트와 154개 순환 C2 호스트명 활용. AMOS 및 MacSync 배포.
 
 ### 로더/스크립트/헬퍼 3중 캠페인 (2026-01~2026-05) [검증]
-Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로더(64개 도메인, Base64 Mach-O 드롭), ②스크립트(0x666[.]info 등 C2, 쉘 스크립트 직접 실행), ③헬퍼(24개 도메인, AMOS 헬퍼 바이너리). 4개 SHA-256 해시 확인. Squarespace·Medium·Craft.me 등 정상 플랫폼 서브도메인 악용. (이번 실행 성공적 재페치 확인)
+Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로더(64개 도메인, Base64 Mach-O 드롭), ②스크립트(0x666[.]info 등 C2, 쉘 스크립트 직접 실행), ③헬퍼(24개 도메인, AMOS 헬퍼 바이너리). 4개 SHA-256 해시 확인. Squarespace·Medium·Craft.me 등 정상 플랫폼 서브도메인 악용.
+
+### Codex/AMOS ClickFix 캠페인 [미검증]
+Cato CTRL 분석: 가짜 Codex 개발자 도구 사이트를 통한 ClickFix AMOS 배포. aspencore18[.]com에 Mach-O 페이로드 호스팅 (/curl/0v95mzh95/ 경로). /api/metrics/run?event=pasted C2 엔드포인트 사용. (catonetworks.com 검색 스니펫 — 페치 차단)
 
 ### EvilTokens/ClickFix Claude Code 사칭 캠페인 (2026-03) [미검증]
 Google 광고로 Claude Code를 사칭하는 AMOS 배포 캠페인. ClickFix로 Terminal 명령 실행 유도. Cloudflare Workers 도메인을 C2/스테이징으로 활용. 지속성 경로: `~/.mainhelper`. (cybersecuritynews.com 검색 스니펫)
@@ -286,10 +290,10 @@ Google 광고로 Claude Code를 사칭하는 AMOS 배포 캠페인. ClickFix로 
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지. (alliai[.]com은 검색 스니펫 소스 — 미검증)
 
 ## 이번 실행 변경사항
-- 신규: 없음 (이번 실행에서 성공적으로 페치한 Microsoft 2026-05-06 소스의 모든 IOC가 이미 이전 실행에서 검증 목록에 포함됨)
+- 신규: `aspencore18[.]com` ⚠️ (미검증) — Cato CTRL Codex 위장 ClickFix AMOS 페이로드 서버 (catonetworks.com 검색 스니펫)
 - 제거: 없음
 - 승격(미검증→검증): 없음
-- 비고: 이번 실행에서 1개 URL 성공적 페치(Microsoft 2026-05-06) — 동일 소스로 이미 검증된 IOC와 일치하여 신규 항목 없음. 9개 URL EGRESS_BLOCKED (unit42.paloaltonetworks.com, techcommunity.microsoft.com, moonlock.com, blog.report-uri.com, www.sophos.com, www.catonetworks.com, www.darktrace.com, www.broadcom.com, aviatrix.ai). 2026년 12월 현재 신규 AMOS 보고 없음.
+- 비고: 이번 실행에서 성공적으로 페치한 URL 없음 (9개 도메인 EGRESS_BLOCKED). 오늘 검색 결과에서 aspencore18[.]com 1개 신규 미검증 도메인 추가.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -459,17 +463,13 @@ yablochnisok.com
 ```
 
 ## 출처
-- [ClickFix campaign uses fake macOS utilities lures to deliver infostealers](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — fetched
-- [From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) — 2026-08-05 — fetched (prior runs)
-- [AMOS Malware in AI Agent Skills: Analysis and IoCs — Cyera](https://www.cyera.com/research/poisoned-skills-target-developer-credentials) — 2026-11-03 — blocked (cyera.com ENOTFOUND)
-- [MacOS ClickFix AMOS Campaign — RANSOM-ISAC](https://ransom-isac.org/blog/macos-clickfix-amos-campaign/) — 2026-07+ — blocked (ransom-isac.org ENOTFOUND)
-- [Fake Claude Code ads are installing AMOS on Macs — Mate Security](https://mate.security/labs/fake-claude-code-ads-are-installing-amos-on-macs) — 2026-11-01+ — blocked (mate.security ENOTFOUND)
-- [Atomic macOS stealer is mimicking an AI agent tool for Mac — Moonlock](https://moonlock.com/amos-mimicking-ai-agent-tool) — 2026 — blocked (moonlock.com ENOTFOUND)
-- [Atomic macOS (AMOS) Stealer Activity — Unit 42](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/) — 2026 — blocked (unit42.paloaltonetworks.com ENOTFOUND)
-- [Chasing a ClickFix Campaign From One Domain to a macOS Stealer — Report URI](https://blog.report-uri.com/chasing-a-clickfix-campaign-from-one-domain-to-a-macos-stealer/) — 2026 — blocked (blog.report-uri.com ENOTFOUND)
-- [Atomic Stealer: Darktrace's Investigation of a Growing macOS Threat](https://www.darktrace.com/blog/atomic-stealer-darktraces-investigation-of-a-growing-macos-threat) — 2026 — blocked (www.darktrace.com ENOTFOUND)
+- [ClickFix campaign uses fake macOS utilities lures to deliver infostealers](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — fetched (prior runs)
+- [Atomic macOS (AMOS) Stealer Activity — Unit 42](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/) — 2026-08 — blocked (unit42.paloaltonetworks.com ENOTFOUND)
 - [Hunting Infostealers - macOS Threats — Microsoft](https://techcommunity.microsoft.com/blog/microsoft-defender-experts/hunting-infostealers---macos-threats/4494435) — 2026-01 — blocked (techcommunity.microsoft.com ENOTFOUND)
-- [ClickFix campaign uses fake macOS utilities lures to deliver infostealers — Microsoft](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — blocked (www.sophos.com ENOTFOUND)
-- [Cato CTRL Insights: When Trust Becomes the Payload — Cato Networks](https://www.catonetworks.com/blog/cato-ctrl-when-trust-becomes-payload-in-fake-codex-clickfix-campaign/) — 2026 — blocked (www.catonetworks.com ENOTFOUND)
-- [Atomic macOS (AMOS) Stealer Activity — Aviatrix](https://aviatrix.ai/threat-research-center/atomic-macos-amos-stealer-activity-2026/) — 2026 — blocked (aviatrix.ai ENOTFOUND)
-- [Fake Claude for Mac Malvertising — Sophos](https://www.sophos.com/en-us/trust/root-cause-analyses/inc-2026-001) — 2026 — blocked (www.sophos.com ENOTFOUND)
+- [Malicious OpenClaw Skills Used to Distribute Atomic macOS Stealer — Trend Micro](https://www.trendmicro.com/en_us/research/26/b/openclaw-skills-used-to-distribute-atomic-macos-stealer.html) — 2026-02 — blocked (www.trendmicro.com ENOTFOUND)
+- [MacOS ClickFix AMOS Campaign — RANSOM-ISAC](https://ransom-isac.org/blog/macos-clickfix-amos-campaign/) — 2026-07+ — blocked (ransom-isac.org ENOTFOUND)
+- [AMOS Malware in AI Agent Skills: Analysis and IoCs — Cyera](https://www.cyera.com/research/poisoned-skills-target-developer-credentials) — 2026-11-03 — blocked (www.cyera.com ENOTFOUND)
+- [Atomic macOS (AMOS) Stealer Activity — f4n6](https://f4n6.co.uk/security-feed/atomic-macos-amos-stealer-infection/) — 2026-07 — blocked (f4n6.co.uk ENOTFOUND)
+- [Atomic macOS Stealer (AMOS): Reading the C2 Protocol from a PCAP](https://pcapai.com/blog/amos-stealer-pcap-analysis) — 2026 — blocked (pcapai.com ENOTFOUND)
+- [Amos Stealer — Mallory.ai](https://mallory.ai/malware/019ac58b-e8b9-7be2-aacf-a4a8ba99d115) — 2026-10 — blocked (mallory.ai ENOTFOUND)
+- [Cato CTRL Insights: When Trust Becomes the Payload in a Fake Codex ClickFix Campaign](https://www.catonetworks.com/blog/cato-ctrl-when-trust-becomes-payload-in-fake-codex-clickfix-campaign/) — 2026-08 — blocked (www.catonetworks.com ENOTFOUND)
