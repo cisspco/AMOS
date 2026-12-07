@@ -1,15 +1,15 @@
 # AMOS IOC Repository
 
-**Last updated:** 2026-12-06 UTC
+**Last updated:** 2026-12-07 UTC
 
 ## Counts
 | Category | Verified | Unverified |
 |---|---|---|
-| Domains | 148 | 40 |
-| IPs | 9 | 27 |
+| Domains | 148 | 41 |
+| IPs | 9 | 28 |
 | SHA-256 hashes | 5 | 3 |
 | MD5 hashes | 0 | 2 |
-| **Total** | **162** | **72** |
+| **Total** | **162** | **74** |
 
 ## Blocklist URLs (raw, for firewall/DNS sinkhole import)
 
