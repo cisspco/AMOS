@@ -1,25 +1,34 @@
 # AMOS IOC Repository
 
-**Last updated:** 2026-12-07 UTC
+**Last updated:** 2026-12-08 UTC
 
 ## Counts
-| Category | Verified | Unverified |
-|---|---|---|
-| Domains | 148 | 41 |
-| IPs | 9 | 28 |
-| SHA-256 hashes | 5 | 3 |
-| MD5 hashes | 0 | 2 |
-| **Total** | **162** | **74** |
+| Category | Count |
+|---|---|
+| Verified domains | 148 |
+| Verified IPs | 9 |
+| Verified SHA-256 hashes | 5 |
+| Unverified domains | 41 |
+| Unverified IPs | 28 |
+| Unverified hashes (SHA-256) | 3 |
+| Unverified hashes (MD5) | 2 |
 
 ## Blocklist URLs (raw, for firewall/DNS sinkhole import)
 
-> ⚠️ Only `blocklists/domains.txt` and `blocklists/ips.txt` are safe to feed directly into a firewall or DNS sinkhole. These files contain **verified-only** entries, un-defanged, one per line. The `unverified-*.txt` files require additional validation before operational use.
+- **Verified domains:** `blocklists/domains.txt`
+- **Verified IPs:** `blocklists/ips.txt`
+- **Unverified domains:** `blocklists/unverified-domains.txt`
+- **Unverified IPs:** `blocklists/unverified-ips.txt`
 
-- Verified domains: `blocklists/domains.txt`
-- Verified IPs: `blocklists/ips.txt`
-- Unverified domains (review before use): `blocklists/unverified-domains.txt`
-- Unverified IPs (review before use): `blocklists/unverified-ips.txt`
+> **`blocklists/domains.txt` and `blocklists/ips.txt` are the only files safe to feed directly into a firewall or DNS sinkhole** — they contain only IOCs verified from successfully fetched vendor reports.
 
-## Daily Snapshots
-Full daily reports with campaign context and sourcing are in `snapshots/`.
-The most recent snapshot is always mirrored at `latest.md`.
+## Latest Snapshot
+
+See [`latest.md`](latest.md) for the full current IOC report with context, campaign summaries, and change log.
+
+Historical snapshots are in the [`snapshots/`](snapshots/) directory.
+
+## Sources
+
+Primary verified source: Microsoft Security Blog (fetched directly).
+Additional sources blocked by egress policy — see individual snapshot files for full source lists.
