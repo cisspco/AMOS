@@ -1,6 +1,6 @@
 # AMOS IOC Repository
 
-**Last updated:** 2026-12-08 UTC
+**Last updated:** 2026-12-09 UTC
 
 ## Counts
 | Category | Count |
@@ -8,7 +8,7 @@
 | Verified domains | 148 |
 | Verified IPs | 9 |
 | Verified SHA-256 hashes | 5 |
-| Unverified domains | 41 |
+| Unverified domains | 42 |
 | Unverified IPs | 28 |
 | Unverified hashes (SHA-256) | 3 |
 | Unverified hashes (MD5) | 2 |
