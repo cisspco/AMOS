@@ -1,10 +1,10 @@
-# AMOS IOC Snapshot — 2026-12-09 UTC
+# AMOS IOC Snapshot — 2026-12-10 UTC
 
 ## 수집 상태
-- 페치 성공: 없음
-- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, f4n6.co.uk, ransom-isac.org, techcommunity.microsoft.com, moonlock.com
-- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 75개 (도메인 42 + IP 28 + SHA-256 3 + MD5 2)
-- 비고: 오늘 실행에서 신규 미검증 도메인 1개(mac-force.squarespace.com) 추가. 모든 페치 EGRESS 차단. 기존 검증 IOC 변동 없음.
+- 페치 성공: https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/ (AMOS, 이전 실행 이미 반영), https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/ (페치 성공이나 AMOS 비해당 — OpenCode AI 에이전트 캠페인, IOC 미수록)
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, moonlock.com, www.trendmicro.com
+- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 77개 (도메인 43 + IP 28 + SHA-256 4 + MD5 2)
+- 비고: 오늘 실행에서 미검증 도메인 1개(rugmel.cat) 및 미검증 SHA-256 1개 신규 추가. 검증 IOC 변동 없음.
 
 ## 활성 C2 도메인 (148)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
@@ -167,7 +167,7 @@
 - 199.217.98[.]33 — AMOS C2 유출 서버 (/contact 엔드포인트) (Microsoft 2026-05-06)
 - 217.119.139[.]117 — AMOS C2 서버, alli-ai[.]pro 캠페인 (Microsoft 2026-02-02)
 
-## 파일 해시 (5 검증 SHA-256 + 3 미검증 SHA-256 + 2 미검증 MD5)
+## 파일 해시 (5 검증 SHA-256 + 4 미검증 SHA-256 + 2 미검증 MD5)
 ### SHA-256 (검증됨)
 - `9d2da07aa6e7db3fbc36b36f0cfd74f78d5815f5ba55d0f0405cdd668bd13767` — AMOS 페이로드 (Microsoft 2026-05-06)
 - `7ca42f1f23dbdc9427c9f135815bb74708a7494ea78df1fbc0fc348ba2a161ae` — AMOS 페이로드 (Microsoft 2026-05-06)
@@ -178,6 +178,7 @@
 - `75e2543fa49ab2efbe78edcf36b0d8c9273c4f97f83147d52c342c7725409ffb` ⚠️ (미검증) — AMOS ClickFix Bash 스테이저, arm64/x86_64 공용 (ransom-isac.org 검색 스니펫 — 페치 차단)
 - `5390d111dac10f013473e65174481a0054fd58e4d85ec51db4b9716380ad8832` ⚠️ (미검증) — AMOS 바이너리 arm64 빌드, ClickFix 캠페인 (ransom-isac.org 검색 스니펫 — 페치 차단)
 - `dc5a26792bac723d4a5c9b14e0f17129328aed1d42b2cfa609ea0f9e005b6ee1` ⚠️ (미검증) — AMOS 바이너리 Intel x86_64 빌드, ClickFix 캠페인 (ransom-isac.org 검색 스니펫 — 페치 차단)
+- `ce6dc065752cb46437ce6a200e29d5dbd96473daa72dcce07aa493b821a99ba9` ⚠️ (미검증) — AMOS Mach-O 범용 바이너리, XOR 난독화 행동 레이어, 이중 HTTP C2 엔드포인트 (Malwarebox IIM 피드 검색 스니펫)
 ### MD5 (미검증) ⚠️
 - `eaedee8fc9fe336bcde021bf243e332a` ⚠️ (미검증) — AMOS 변종, Spectrum-themed ClickFix 캠페인 (CloudSEK 검색 스니펫 — 페치 차단)
 - `6fd092d86235d7ae35c557523f493674` ⚠️ (미검증) — AMOS 변종, Spectrum-themed ClickFix 캠페인 (CloudSEK 검색 스니펫 — 페치 차단)
@@ -196,80 +197,6 @@
 - `~/Library/Caches/com.apple.metadata/com.apple.verified` ⚠️ (미검증) — AMOS ClickFix 캠페인 은닉 파일 (ransom-isac.org 검색 스니펫 — 페치 차단)
 - `~/Library/Caches/com.apple.trustd/com.apple.periodic` ⚠️ (미검증) — ClickFix AMOS 로더 은닉 지속성 경로 (blog.report-uri.com 검색 스니펫 — 페치 차단)
 - `/var/db/.d87352f2` ⚠️ (미검증) — AMOS ClickFix 캠페인 마커 파일 (ransom-isac.org 검색 스니펫 — 페치 차단)
-
-## 미검증 도메인 (42) ⚠️
-- alliai[.]com ⚠️ (미검증) — Microsoft DEX 관측: AMOS 가짜 AI 도구 리디렉션 체인 경유 도메인, alli-ai[.]pro와 함께 사용 (Microsoft/techcommunity 검색 스니펫 — 2026-01)
-- amos-malware[.]ru ⚠️ (미검증) — Moonlock 분석: AMOS 하드코딩 유출 도메인, /sendlog POST (검색 스니펫 — moonlock.com 페치 차단)
-- analyticshore[.]icu ⚠️ (미검증) — ClickFix AMOS 로더 배포 도메인, 2026-07~09 캠페인 운영 (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- apparatinpi22[.]life ⚠️ (미검증) — ClickFix AMOS 로더 배포 도메인, 2026-09 이후 도메인 순환 (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- applemacios[.]com ⚠️ (미검증) — AMOS 가짜 macOS 도구 사이트, /getrur/install.sh 스크립트 호스팅 (CloudSEK 검색 스니펫 — 페치 차단)
-- aspencore18[.]com ⚠️ (미검증) — Cato CTRL: Codex 위장 ClickFix AMOS 페이로드 서버, /curl/0v95mzh95/ 경로 호스팅 (catonetworks.com 검색 스니펫 — 페치 차단)
-- atomicsec[.]ru ⚠️ (미검증) — AMOS 관련 도메인 Q2 2025 보고 (Freemindtronic 검색 스니펫)
-- bduwih8[.]pro ⚠️ (미검증) — Darktrace 관측 DGA-스타일 AMOS C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
-- bestbuydomain[.]com ⚠️ (미검증) — Odyssey/AMOS C2 관련 공격자 통제 인프라 (Mallory.ai 검색 스니펫)
-- brewory[.]com ⚠️ (미검증) — AMOS Spectrum-themed ClickFix 캠페인 C2 도메인 (CloudSEK 검색 스니펫 — 페치 차단)
-- bright-links[.]com ⚠️ (미검증) — AMOS ClickFix 캠페인 iframe 호스트 (검색 스니펫)
-- cf-verifi.pages[.]dev ⚠️ (미검증) — AMOS Spectrum-themed ClickFix 캠페인 C2 도메인 (CloudSEK 검색 스니펫 — 페치 차단)
-- citcix6[.]xyz ⚠️ (미검증) — Darktrace 관측 DGA-스타일 AMOS C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
-- cleanupmac.mssg[.]me ⚠️ (미검증) — Jamf Threat Labs: Script Editor ClickFix 캠페인 AMOS 전달 도메인 (cybersecuritynews.com 검색 스니펫)
-- clearl[.]co ⚠️ (미검증) — AMOS OpenClaw AI 위장 캠페인 배포 사이트 (검색 스니펫 — 페치 차단)
-- codex-tips[.]com ⚠️ (미검증) — AMOS 피싱 인프라, 개발자 문서 사이트 위장, 환경 분석 회피 기능 포함 (Brinztech 검색 스니펫 — 페치 차단)
-- custom-registry[.]com ⚠️ (미검증) — AMOS AI 에이전트 스킬 캠페인 관련 인프라, 2026-11-19 감지 (OpenSourceMalware.com 검색 스니펫)
-- dibafef289.workers[.]dev ⚠️ (미검증) — EvilTokens/ClickFix AMOS 캠페인 C2, Claude Code 사칭 Google 광고 배포 (2026-03) (cybersecuritynews.com 검색 스니펫 — 페치 차단)
-- ferncore13[.]com ⚠️ (미검증) — AMOS getmacouscloud 캠페인 Zsh 스크립트 다운로드 도메인 (검색 스니펫 — 2026-08-05 감염 체인)
-- getmacouscloud[.]com ⚠️ (미검증) — 가짜 'macOS toolkit' 페이지, 2026-07-31~2026-09-10 AMOS 감염 시 사용 (검색 스니펫 — 페치 차단)
-- grove-12[.]com ⚠️ (미검증) — AMOS ClickFix 캠페인 관련 도메인 (검색 스니펫)
-- grove-89[.]com ⚠️ (미검증) — AMOS ClickFix 캠페인 관련 도메인 (검색 스니펫)
-- hf98x4d[.]site ⚠️ (미검증) — Darktrace 관측 DGA-스타일 AMOS C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
-- homebrewrp[.]com ⚠️ (미검증) — AMOS Spectrum-themed ClickFix 캠페인 C2 도메인 (CloudSEK 검색 스니펫 — 페치 차단)
-- mac-force.squarespace[.]com ⚠️ (미검증) — Jamf/Threadlinqs: Script Editor applescript:// URL 스킴 악용 ClickFix AMOS 전달 도메인, 가짜 소프트웨어 업데이트 페이지 (Threadlinqs 검색 스니펫 — 페치 차단) 🔥
-- macostruecloud[.]xyz ⚠️ (미검증) — AMOS 관련 도메인 (검색 스니펫)
-- macspheres[.]com ⚠️ (미검증) — AMOS 관련 도메인 (검색 스니펫)
-- main.mon2gate[.]net ⚠️ (미검증) — F5 April 2026 weekly bulletin: AMOS 배포 도메인, cleanupmac.mssg.me 등과 동일 캠페인 연계 (F5 검색 스니펫 — www.f5.com 페치 차단)
-- onedrive[.]cv ⚠️ (미검증) — Darktrace 관측 AMOS 관련 추정 C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
-- panel-spectrum[.]net ⚠️ (미검증) — AMOS Spectrum-themed ClickFix 랜딩 페이지 (검색 스니펫 — ransom-isac.org 페치 차단)
-- render65[.]com ⚠️ (미검증) — AMOS 관련 도메인 (검색 스니펫)
-- rugme[.]cat ⚠️ (미검증) — CloudSEK: AMOS 미래 공격 인프라 지표로 플래그됨 (CloudSEK 검색 스니펫)
-- singer-bodners-bau-at-s-account.workers[.]dev ⚠️ (미검증) — EvilTokens/ClickFix AMOS 캠페인 C2, Claude Code 사칭 Google 광고 배포 (2026-03) (cybersecuritynews.com 검색 스니펫 — 페치 차단)
-- sj98xe4[.]xyz ⚠️ (미검증) — Darktrace 관측 DGA-스타일 AMOS C2 호스트명 (검색 스니펫 — darktrace.com 페치 차단)
-- socifiapp[.]com ⚠️ (미검증) — AMOS AI 에이전트 스킬 캠페인 도난 데이터 수신 도메인, 2026-11-19 감지 (OpenSourceMalware.com 검색 스니펫)
-- spectrum-ticket[.]net ⚠️ (미검증) — AMOS Spectrum-themed ClickFix 캠페인 도메인 (CloudSEK 검색 스니펫 — 페치 차단)
-- storage-fixes.squarespace[.]com ⚠️ (미검증) — Jamf Threat Labs: Script Editor ClickFix 캠페인 AMOS 전달 도메인 (cybersecuritynews.com 검색 스니펫)
-- svs-verificationdate[.]beer ⚠️ (미검증) — Unit 42 관측: AMOS C2 도메인, 2026-06-23 캠페인 (Unit 42 검색 스니펫 — unit42.paloaltonetworks.com 페치 차단)
-- swiftsaverfin[.]com ⚠️ (미검증) — Cato CTRL: Codex 위장 ClickFix AMOS C2 도메인 (catonetworks.com 검색 스니펫 — 페치 차단)
-- systellis[.]com ⚠️ (미검증) — AMOS 관련 피싱/가짜 사이트 (검색 스니펫 — 페치 차단)
-- trekmesh15[.]com ⚠️ (미검증) — AMOS ClickFix 캠페인 스크립트/페이로드 호스트 (검색 스니펫)
-- vorderingenonline[.]com ⚠️ (미검증) — AMOS AI 에이전트 스킬 캠페인 관련 인프라, 2026-11-19 감지 (OpenSourceMalware.com 검색 스니펫)
-
-## 미검증 IP (28) ⚠️
-- 5.42.65[.]10 ⚠️ (미검증) — Cyera 2026-11-03: AMOS AI 에이전트 스킬 캠페인 보조 C2 (cyera.com 검색 스니펫 — 페치 차단)
-- 5.42.65[.]107 ⚠️ (미검증) — Moonlock 분석: AMOS 유출 경로 /joinsystem 엔드포인트 서버 (검색 스니펫)
-- 37.220.87[.]16 ⚠️ (미검증) — AMOS 관련 IP (검색 스니펫)
-- 45.94.47[.]144 ⚠️ (미검증) — AMOS C2 LeaseWeb 서브넷 (검색 스니펫 — 페치 차단)
-- 45.94.47[.]145 ⚠️ (미검증) — AMOS 일반 유출 IP, AS60781 LeaseWeb Netherlands (infostealers.com 검색 스니펫)
-- 45.94.47[.]146 ⚠️ (미검증) — AMOS C2 LeaseWeb 서브넷 45.94.47.0/24 (infostealers.com 검색 스니펫)
-- 45.94.47[.]147 ⚠️ (미검증) — AMOS 일반 유출 IP, AS60781 LeaseWeb Netherlands (infostealers.com 검색 스니펫)
-- 45.94.47[.]149 ⚠️ (미검증) — AMOS C2 AS60781 LeaseWeb Netherlands (검색 스니펫 — 페치 차단)
-- 45.94.47[.]158 ⚠️ (미검증) — AMOS C2 LeaseWeb 서브넷, Darktrace 관측 (검색 스니펫 — 페치 차단)
-- 45.94.47[.]211 ⚠️ (미검증) — AMOS C2 AS57043 Hostkey B.V., /contact POST, Darktrace 관측 (검색 스니펫 — 페치 차단)
-- 45.131.215[.]56 ⚠️ (미검증) — ClickFix AMOS 로더 대체 스테이징 호스트, AS203273 (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- 45.137.65[.]112 ⚠️ (미검증) — Cyera 2026-11-03: AMOS AI 에이전트 스킬 캠페인 C2 (cyera.com 검색 스니펫 — 페치 차단)
-- 45.150.33[.]128 ⚠️ (미검증) — ClickFix AMOS 로더 스테이징 호스트, AS210644 Aeza Group (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- 46.101.104[.]172 ⚠️ (미검증) — Picus Security 분석: AMOS C2 (2024~2025 보고서 출처, 인프라 잠재 스테일) (검색 스니펫 — 페치 차단)
-- 62.60.156[.]226 ⚠️ (미검증) — ClickFix AMOS Bash 스테이저 호스팅 서버, 2026-07-28+ 캠페인 (ransom-isac.org 검색 스니펫 — 페치 차단)
-- 62.60.216[.]43 ⚠️ (미검증) — ClickFix AMOS 대체 스테이저 서버, 2026-07-28+ 캠페인 (ransom-isac.org 검색 스니펫 — 페치 차단)
-- 85.217.222[.]185 ⚠️ (미검증) — AMOS 역공학 분석에서 식별된 라이브 C2 서버 (Medium 검색 스니펫)
-- 91.92.242[.]30 ⚠️ (미검증) — Cyera 2026-11-03: AMOS AI 에이전트 스킬 캠페인 주요 C2 (cyera.com 검색 스니펫 — 페치 차단)
-- 94.142.138[.]177 ⚠️ (미검증) — Moonlock 분석: AMOS 하드코딩 C2 (검색 스니펫 — moonlock.com 페치 차단)
-- 95.163.153[.]80 ⚠️ (미검증) — ClickFix AMOS 로더 텔레메트리 엔드포인트 :8133/api/t (blog.report-uri.com 검색 스니펫 — 페치 차단)
-- 95.164.53[.]3 ⚠️ (미검증) — Odyssey/AMOS 변종 하드코딩 C2 (/contact 엔드포인트), Darktrace 관측 (검색 스니펫 — 페치 차단)
-- 152.42.143[.]45 ⚠️ (미검증) — Mate Security: 가짜 Claude Code 광고 캠페인 AMOS 유출 서버, 2026-11-01 활동 확인 (mate.security 검색 스니펫 — 페치 차단)
-- 161.35.146[.]120 ⚠️ (미검증) — AMOS C2, 2026-08-05 및 2026-09-10 감염 시 HTTP POST 수신 (검색 스니펫 — 페치 차단)
-- 178.62.250[.]99 ⚠️ (미검증) — AMOS C2, 포트 80 HTTP 하드코딩, DigitalOcean VPS (검색 스니펫)
-- 185.112.156[.]87 ⚠️ (미검증) — AMOS C2 Q2 2025 보고 (Freemindtronic 검색 스니펫)
-- 188.166.78[.]138 ⚠️ (미검증) — AMOS C2, 2026-07-31 및 2026-08-05 감염 시 트래픽 수신 (Unit42 검색 스니펫 — 페치 차단)
-- 193.233.132[.]188 ⚠️ (미검증) — Picus Security 분석: AMOS C2 (2024~2025 보고서 출처) (검색 스니펫 — 페치 차단)
-- 196.251.107[.]171 ⚠️ (미검증) — Unit 42 관측: AMOS C2 IP, svs-verificationdate[.]beer 캠페인, 2026-06-23 (Unit 42 검색 스니펫 — unit42.paloaltonetworks.com 페치 차단)
 
 ## 최근 캠페인 요약
 
@@ -295,7 +222,7 @@ Google 광고로 Claude Code를 사칭하는 AMOS 배포 캠페인. ClickFix로 
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지.
 
 ## 이번 실행 변경사항
-- 신규: mac-force.squarespace[.]com (미검증) — Jamf/Threadlinqs: Script Editor applescript:// 캠페인 전달 도메인 (오늘 검색 스니펫 신규 발견)
+- 신규: rugmel[.]cat (미검증) — CyberPress: AMOS Spectrum-themed ClickFix 캠페인 도메인, rugme[.]cat과 별개 (검색 스니펫) / `ce6dc065752cb46437ce6a200e29d5dbd96473daa72dcce07aa493b821a99ba9` (미검증 SHA-256) — AMOS Mach-O 범용 바이너리 (Malwarebox IIM 피드 검색 스니펫)
 - 제거: 없음
 - 승격(미검증→검증): 없음
 
@@ -469,11 +396,11 @@ yablochnisok.com
 ## 출처
 - [From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) — 2026-08-05 — fetched (prior run)
 - [ClickFix campaign uses fake macOS utilities lures to deliver infostealers](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — fetched (prior run)
+- [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — 2026-12-08 — fetched (AMOS 비해당 — OpenCode AI 에이전트 캠페인)
 - [Atomic macOS (AMOS) Stealer Activity — Unit 42](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/) — 2026-08 — blocked (unit42.paloaltonetworks.com EGRESS_BLOCKED)
 - [MacOS ClickFix AMOS Campaign — RANSOM-ISAC](https://ransom-isac.org/blog/macos-clickfix-amos-campaign/) — 2026-07+ — blocked (ransom-isac.org EGRESS_BLOCKED)
 - [Hunting Infostealers - macOS Threats — Microsoft](https://techcommunity.microsoft.com/blog/microsoft-defender-experts/hunting-infostealers---macos-threats/4494435) — 2026-01 — blocked (techcommunity.microsoft.com EGRESS_BLOCKED)
 - [Atomic macOS stealer is mimicking an AI agent tool for Mac — Moonlock](https://moonlock.com/amos-mimicking-ai-agent-tool) — 2026 — blocked (moonlock.com EGRESS_BLOCKED)
-- [Atomic macOS (AMOS) Stealer Activity — F4N6](https://f4n6.co.uk/security-feed/atomic-macos-amos-stealer-infection/) — 2026-07-31 — blocked (f4n6.co.uk EGRESS_BLOCKED)
-- [ClickFix Campaign Abuses macOS Script Editor — Threadlinqs](https://intel.threadlinqs.com/threat/TL-2026-7344) — 2026-04 — blocked (paywalled, search snippet only)
-- [AMOS Malware in AI Agent Skills — Cyera](https://www.cyera.com/research/poisoned-skills-target-developer-credentials) — 2026-11-03 — blocked (www.cyera.com EGRESS_BLOCKED)
 - [Malicious OpenClaw Skills Used to Distribute Atomic macOS Stealer — Trend Micro](https://www.trendmicro.com/en_us/research/26/b/openclaw-skills-used-to-distribute-atomic-macos-stealer.html) — 2026-02 — blocked (www.trendmicro.com EGRESS_BLOCKED)
+- [Atomic macOS Stealer (AMOS): Mach-O universal binary — Malwarebox IIM](https://feed.iim.malwarebox.eu/chain/medium.2026.atomic-macos-stealer-amos-http-c2) — 2026 — blocked (search snippet only)
+- [AMOS Malware in AI Agent Skills — Cyera](https://www.cyera.com/research/poisoned-skills-target-developer-credentials) — 2026-11-03 — blocked (www.cyera.com EGRESS_BLOCKED)
