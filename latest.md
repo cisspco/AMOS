@@ -1,10 +1,10 @@
-# AMOS IOC Snapshot — 2026-12-14 UTC
+# AMOS IOC Snapshot — 2026-12-15 UTC
 
 ## 수집 상태
 - 페치 성공: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/ (ClickFix 크립토 캠페인 — Windows/AI 에이전트 기반, AMOS 명시적 귀속 없음), https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/ (macOS ClickFix 은폐 캠페인 — 기존 IOC 모두 목록에 포함)
-- 페치 차단(EGRESS_BLOCKED): ransom-isac.org (ENOTFOUND), techcommunity.microsoft.com (ENOTFOUND), intel.breakglass.tech (ENOTFOUND)
-- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 78개 (도메인 43 + IP 29 + SHA-256 4 + MD5 2)
-- 비고: 오늘 실행에서 신규 AMOS IOC 없음. 2026-12-08 Microsoft 보고서(ClickFix/OpenCode AI 에이전트 크립토 캠페인)는 Windows 전용(PowerShell/%LOCALAPPDATA% 지속성), AMOS 명시적 귀속 없음 — wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro, c[.]doghodl[.]com은 AMOS 비귀속으로 목록 제외.
+- 페치 차단(EGRESS_BLOCKED): ransom-isac.org (ENOTFOUND), intel.breakglass.tech (ENOTFOUND), aviatrix.ai (ENOTFOUND)
+- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 79개 (도메인 44 + IP 29 + SHA-256 4 + MD5 2)
+- 비고: 2026-12-08 Microsoft 보고서(ClickFix/OpenCode AI 에이전트 크립토 캠페인)는 Windows 전용(PowerShell/%LOCALAPPDATA% 지속성), AMOS 명시적 귀속 없음 — wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro, c[.]doghodl[.]com은 AMOS 비귀속으로 목록 제외. 신규 미검증 도메인 1개(filehazelrocket[.]sbs) 검색 스니펫에서 추가.
 
 ## 활성 C2 도메인 (148)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
@@ -173,16 +173,16 @@
 - 45.94.47[.]145 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 45.94.47[.]146 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 45.94.47[.]147 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
-- 45.94.47[.]149 ⚠️ (미검증) — AMOS C2 IP, Darktrace보고 (Darktrace 검색 스니펫)
+- 45.94.47[.]149 ⚠️ (미검증) — AMOS C2 IP, Darktrace 보고 (Darktrace 검색 스니펫)
 - 45.94.47[.]158 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
-- 45.94.47[.]211 ⚠️ (미검증) — AMOS C2 IP, Darktrace보고 (Darktrace 검색 스니펫)
+- 45.94.47[.]211 ⚠️ (미검증) — AMOS C2 IP, Darktrace 보고 (Darktrace 검색 스니펫)
 - 45.131.215[.]56 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 45.137.65[.]112 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 45.150.33[.]128 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 46.101.104[.]172 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 62.60.156[.]226 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 62.60.216[.]43 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
-- 85.209.11[.]155 🔥 ⚠️ (미검증) — AMOS EtherHiding C2; Polygon 스마트 계약 통해 C2 주소 동적 조회, Launcher_v1.94.dmg 샘플 연관 (Mallory 2026-12-06 검색 스니펫)
+- 85.209.11[.]155 ⚠️ (미검증) — AMOS EtherHiding C2; Polygon 스마트 계약 통해 C2 주소 동적 조회, Launcher_v1.94.dmg 샘플 연관 (Mallory 2026-12-06 검색 스니펫)
 - 85.217.222[.]185 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
 - 91.92.242[.]30 ⚠️ (미검증) — AMOS AI 에이전트 캠페인 주요 C2 (Cyera 2026-11-03 검색 스니펫)
 - 94.142.138[.]177 ⚠️ (미검증) — AMOS C2 IP (Ransom-ISAC 검색 스니펫)
@@ -229,10 +229,13 @@
 
 ## 최근 캠페인 요약
 
-### AMOS + ClickFix AI 에이전트 크립토 캠페인 (2026-12-08 최신) [관련 주의]
+### AMOS ClickFix 가짜 DirBuster 캠페인 (2026-12-10 업데이트) 🔥 [미검증]
+PhishEye 보고(원문 2026-06-07, 2026-12-10 업데이트): openssl base64 디코드+zsh 원라이너 활용 ClickFix 기법으로 Atomic Stealer 전달. 스테이징 도메인 filehazelrocket[.]sbs(캠페인 직전 등록, Cloudflare 프록시). 가짜 DirBuster 다운로드 페이지로 위장. (검색 스니펫 — 미검증)
+
+### AMOS + ClickFix AI 에이전트 크립토 캠페인 (2026-12-08) [관련 주의]
 Microsoft 2026-12-08 보고: ClickFix 가짜 CAPTCHA로 wln[.]ink C2 경유 악성 Chrome 확장(PDF Viewer) 설치 및 OpenCode AI 에이전트 악용, 크립토 지갑 탈취. 주의: 본 캠페인은 Windows 대상 PowerShell 기반으로 명시적 AMOS 귀속 없음 — AMOS IOC 목록에 미수록. 도메인 wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro, c[.]doghodl[.]com 포함(방어적 주의 대상).
 
-### AMOS EtherHiding 캠페인 (2026-12-06 최신) [미검증]
+### AMOS EtherHiding 캠페인 (2026-12-06) [미검증]
 Mallory 2026-12-06 보고: AMOS 페이로드(Launcher_v1.94.dmg)가 Polygon 블록체인 스마트 계약에서 C2 주소(85.209.11[.]155)를 동적으로 조회하는 EtherHiding 기법 사용. 초기 샘플에 고정 도메인 없어 도메인 차단 우회. (검색 스니펫 — 미검증)
 
 ### AMOS AI 에이전트 스킬 캠페인 (2026-09~ 진행 중) [미검증 일부]
@@ -248,7 +251,7 @@ Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로�
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지.
 
 ## 이번 실행 변경사항
-- 신규: 없음
+- 신규: filehazelrocket[.]sbs ⚠️ (미검증) — PhishEye 검색 스니펫, AMOS ClickFix 가짜 DirBuster 캠페인, 2026-12-10 업데이트
 - 제거: 없음
 - 승격(미검증→검증): 없음
 
@@ -425,5 +428,6 @@ yablochnisok.com
 - [ClickFix campaign uses fake macOS utilities lures to deliver infostealers](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — fetched (prior run)
 - [MacOS ClickFix AMOS Campaign — RANSOM-ISAC](https://ransom-isac.org/blog/macos-clickfix-amos-campaign/) — 2026-07+ — blocked (ransom-isac.org ENOTFOUND)
 - [AMOS Stealer v3 Three-Tier C2 Infrastructure — Breakglass Intelligence](https://intel.breakglass.tech/post/amos-stealer-v3-fully-decrypted-triple-s-box-encryption-wallet-replacement-attacks-and-a-three-tier-c2-infrastructure) — 2026-03 — blocked (intel.breakglass.tech ENOTFOUND)
-- [Hunting Infostealers - macOS Threats — Microsoft Tech Community](https://techcommunity.microsoft.com/blog/microsoft-defender-experts/hunting-infostealers---macos-threats/4494435) — 2026-02 — blocked (techcommunity.microsoft.com ENOTFOUND)
+- [AMOS Stealer 2026 Campaign Analysis — Aviatrix](https://aviatrix.ai/threat-research-center/atomic-macos-amos-stealer-activity-2026/) — 2026 — blocked (aviatrix.ai ENOTFOUND)
+- [ClickFix Drops Atomic Stealer via Fake DirBuster — PhishEye](https://phisheye.com/blog/clickfix-atomic-stealer-fake-dirbuster-macos) — 2026-12-10 — search snippet only (미검증)
 - [AMOS (Atomic macOS Stealer) — Mallory.ai](https://mallory.ai/malware/019ae094-57d9-733f-aecc-63441fd43f70) — 2026-12-06 — search snippet only (미검증)

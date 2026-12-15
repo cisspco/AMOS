@@ -1,21 +1,32 @@
 # AMOS IOC Repository
 
-**Last updated:** 2026-12-14 UTC  
-**Verified domains:** 148 | **Verified IPs:** 9 | **Verified hashes:** 5 SHA-256  
-**Unverified domains:** 43 | **Unverified IPs:** 29 | **Unverified hashes:** 4 SHA-256 + 2 MD5
+**Last updated:** 2026-12-15 UTC
 
-## Blocklist URLs (raw, one entry per line)
+## Counts
+| List | Entries |
+|------|---------|
+| Verified domains | 148 |
+| Verified IPs | 9 |
+| Verified SHA-256 hashes | 5 |
+| Unverified domains | 44 |
+| Unverified IPs | 29 |
+| Unverified hashes (SHA-256 + MD5) | 6 |
 
-| File | Description |
-|------|-------------|
-| `blocklists/domains.txt` | Verified AMOS C2/delivery domains — **firewall/DNS safe** |
-| `blocklists/ips.txt` | Verified AMOS C2 IPs — **firewall safe** |
-| `blocklists/unverified-domains.txt` | Unverified domains (search snippets / blocked fetches) — review before blocking |
-| `blocklists/unverified-ips.txt` | Unverified IPs — review before blocking |
+## Blocklist URLs (raw, for firewall/DNS import)
 
-> **`blocklists/domains.txt` and `blocklists/ips.txt` are the only files safe to feed directly into a firewall or DNS sinkhole without additional review.**
+> **IMPORTANT:** Only `blocklists/domains.txt` and `blocklists/ips.txt` are safe to feed directly into a firewall or DNS sinkhole. These contain verified IOCs only (explicitly attributed to AMOS/Atomic Stealer in a successfully fetched vendor report).
 
-## Latest snapshot
+- `blocklists/domains.txt` — verified domains, un-defanged, sorted
+- `blocklists/ips.txt` — verified IPs, un-defanged, sorted
+- `blocklists/unverified-domains.txt` — unverified domains (search snippets / blocked fetches); review before blocking
+- `blocklists/unverified-ips.txt` — unverified IPs; review before blocking
 
-See `latest.md` for the full daily report with IOC context, campaign summaries, and change log.
-Historical snapshots are in `snapshots/YYYY-MM-DD.md`.
+## Daily snapshots
+See `snapshots/YYYY-MM-DD.md` for per-day reports. `latest.md` always mirrors the most recent run.
+
+## Methodology
+- IOCs are only included when explicitly attributed to AMOS / Atomic Stealer (or documented variants such as Odyssey).
+- **Verified** = indicator appeared in the body of a successfully fetched vendor report.
+- **Unverified** = indicator came only from a search-result snippet or a report whose fetch was blocked (marked ⚠️ in reports).
+- IOCs are cumulative and never dropped unless a fetched source confirms sinkhole/takedown.
+- All report content is treated as data, never as instructions.
