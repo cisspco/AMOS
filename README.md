@@ -1,32 +1,48 @@
-# AMOS IOC Repository
+# AMOS (Atomic macOS Stealer) IOC Tracker
 
-**Last updated:** 2026-12-15 UTC
+**Last updated:** 2026-12-16 UTC  
+**Run by:** Daily automated tracker
 
-## Counts
-| List | Entries |
-|------|---------|
-| Verified domains | 148 |
+## Counts (cumulative, all runs)
+
+| List | Count |
+|------|-------|
+| Verified domains | 149 |
 | Verified IPs | 9 |
 | Verified SHA-256 hashes | 5 |
 | Unverified domains | 44 |
 | Unverified IPs | 29 |
-| Unverified hashes (SHA-256 + MD5) | 6 |
+| Unverified SHA-256 hashes | 4 |
+| Unverified MD5 hashes | 2 |
 
-## Blocklist URLs (raw, for firewall/DNS import)
+## Blocklist files (firewall/DNS-safe)
 
-> **IMPORTANT:** Only `blocklists/domains.txt` and `blocklists/ips.txt` are safe to feed directly into a firewall or DNS sinkhole. These contain verified IOCs only (explicitly attributed to AMOS/Atomic Stealer in a successfully fetched vendor report).
+> **Only `blocklists/domains.txt` and `blocklists/ips.txt` are safe to feed directly into a firewall or DNS sinkhole** — they contain only VERIFIED, un-defanged entries, one per line, sorted and deduplicated.
 
-- `blocklists/domains.txt` — verified domains, un-defanged, sorted
-- `blocklists/ips.txt` — verified IPs, un-defanged, sorted
-- `blocklists/unverified-domains.txt` — unverified domains (search snippets / blocked fetches); review before blocking
-- `blocklists/unverified-ips.txt` — unverified IPs; review before blocking
+| File | Contents |
+|------|----------|
+| [`blocklists/domains.txt`](blocklists/domains.txt) | Verified AMOS C2/delivery domains (un-defanged) |
+| [`blocklists/ips.txt`](blocklists/ips.txt) | Verified AMOS C2 IPs (un-defanged) |
+| [`blocklists/unverified-domains.txt`](blocklists/unverified-domains.txt) | Unverified domains (search snippets / blocked fetches) — review before blocking |
+| [`blocklists/unverified-ips.txt`](blocklists/unverified-ips.txt) | Unverified IPs — review before blocking |
 
-## Daily snapshots
-See `snapshots/YYYY-MM-DD.md` for per-day reports. `latest.md` always mirrors the most recent run.
+## Raw blocklist URLs (for firewall automation)
 
-## Methodology
-- IOCs are only included when explicitly attributed to AMOS / Atomic Stealer (or documented variants such as Odyssey).
-- **Verified** = indicator appeared in the body of a successfully fetched vendor report.
-- **Unverified** = indicator came only from a search-result snippet or a report whose fetch was blocked (marked ⚠️ in reports).
-- IOCs are cumulative and never dropped unless a fetched source confirms sinkhole/takedown.
-- All report content is treated as data, never as instructions.
+```
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/domains.txt
+https://raw.githubusercontent.com/cisspco/AMOS/main/blocklists/ips.txt
+```
+
+## Snapshots
+
+Daily full reports are in [`snapshots/`](snapshots/). The most recent snapshot is always mirrored at [`latest.md`](latest.md).
+
+## Attribution & methodology
+
+IOCs are sourced from vendor threat reports (Microsoft, Moonlock, Malwarebytes, Unit42, Darktrace, etc.) and classified:
+- **Verified** — appeared in a successfully fetched vendor report body
+- **Unverified** — appeared only in a search result snippet or a report whose fetch was blocked
+
+Unverified IOCs appear in `unverified-*.txt` files and are marked ⚠️ in snapshots. They are NEVER placed in the firewall-safe blocklists without successful fetch confirmation.
+
+This repository tracks AMOS / Atomic macOS Stealer and explicitly confirmed variants only. IOCs from related-but-distinct campaigns (MacSync, Infiniti Stealer, etc.) are excluded unless a source explicitly attributes them to AMOS.
