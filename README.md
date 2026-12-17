@@ -1,13 +1,13 @@
 # AMOS (Atomic macOS Stealer) IOC Tracker
 
-**Last updated:** 2026-12-16 UTC  
+**Last updated:** 2026-12-17 UTC  
 **Run by:** Daily automated tracker
 
 ## Counts (cumulative, all runs)
 
 | List | Count |
 |------|-------|
-| Verified domains | 149 |
+| Verified domains | 148 |
 | Verified IPs | 9 |
 | Verified SHA-256 hashes | 5 |
 | Unverified domains | 44 |

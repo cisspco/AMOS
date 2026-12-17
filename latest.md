@@ -1,12 +1,12 @@
-# AMOS IOC Snapshot — 2026-12-16 UTC
+# AMOS IOC Snapshot — 2026-12-17 UTC
 
 ## 수집 상태
 - 페치 성공: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/ (ClickFix OpenCode AI 코딩 에이전트 크립토 캠페인 — Windows/PowerShell 전용, AMOS 명시적 귀속 없음), https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/ (macOS ClickFix 은폐 캠페인 — 기존 IOC 모두 목록에 포함)
-- 페치 차단(EGRESS_BLOCKED): phisheye.com (ENOTFOUND), ransom-isac.org (ENOTFOUND), intel.breakglass.tech (ENOTFOUND)
-- 검증된 IOC: 163개 (도메인 149 + IP 9 + SHA-256 5) / 미검증 IOC: 79개 (도메인 44 + IP 29 + SHA-256 4 + MD5 2)
-- 비고: 오늘 검색에서 기존 목록에 없는 신규 AMOS IOC 없음. 2026-12-08 Microsoft 보고서(ClickFix/OpenCode AI 에이전트 크립토 캠페인)는 Windows 전용 PowerShell 기반 — AMOS 비귀속으로 목록 제외. phisheye.com·ransom-isac.org·intel.breakglass.tech 차단 지속. 도메인 카운트 148→149로 정정(실제 파일 기준).
+- 페치 차단(EGRESS_BLOCKED): ransom-isac.org (ENOTFOUND), phisheye.com (ENOTFOUND), intel.breakglass.tech (ENOTFOUND)
+- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 79개 (도메인 44 + IP 29 + SHA-256 4 + MD5 2)
+- 비고: 오늘 검색에서 기존 목록에 없는 신규 AMOS IOC 없음. 2026-12-08 Microsoft 보고서(ClickFix/OpenCode AI 에이전트 크립토 캠페인)는 Windows 전용 PowerShell 기반 — AMOS 비귀속으로 목록 제외. ransom-isac.org·phisheye.com·intel.breakglass.tech 차단 지속. 도메인 카운트 148개로 정정 (실제 blocklists/domains.txt 파일 기준, 이전 스냅샷의 149 표기는 오류).
 
-## 활성 C2 도메인 (149)
+## 활성 C2 도메인 (148)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
 - aforvm[.]com — AMOS 봇 지속성/실행 도메인 (Microsoft 2026-05-06)
 - ai.foqguzz[.]com — AMOS C2 서브도메인, 비서명 디스크 이미지 전달 (Microsoft 2026-02-02)
@@ -235,7 +235,7 @@ PhishEye 보고(원문 2026-06-07, 2026-12-10 업데이트): openssl base64 디�
 ### AMOS + ClickFix AI 에이전트 크립토 캠페인 (2026-12-08) [관련 주의 — AMOS 비귀속]
 Microsoft 2026-12-08 보고: ClickFix 가짜 CAPTCHA로 wln[.]ink C2 경유 악성 Chrome 확장(PDF Viewer) 설치 및 OpenCode AI 에이전트 악용, 크립토 지갑 탈취. 주의: 본 캠페인은 Windows 대상 PowerShell 기반으로 명시적 AMOS 귀속 없음(직접 페치 확인) — AMOS IOC 목록에 미수록. 도메인 wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro, c[.]doghodl[.]com 포함(방어적 주의 대상이나 AMOS 확인 아님).
 
-### AMOS EtherHiding 캠페인 (2026-12-06) [미검증]
+### AMOS EtherHiding 캠페인 (2026-12-06) 🔥 [미검증]
 Mallory 2026-12-06 보고: AMOS 페이로드(Launcher_v1.94.dmg)가 Polygon 블록체인 스마트 계약에서 C2 주소(85.209.11[.]155)를 동적으로 조회하는 EtherHiding 기법 사용. 초기 샘플에 고정 도메인 없어 도메인 차단 우회. (검색 스니펫 — 미검증)
 
 ### AMOS AI 에이전트 스킬 캠페인 (2026-09~ 진행 중) [미검증 일부]
@@ -254,7 +254,7 @@ Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장�
 - 신규: 없음 (오늘 검색에서 기존 목록 외 신규 AMOS IOC 없음)
 - 제거: 없음
 - 승격(미검증→검증): 없음
-- 비고: 도메인 카운트 148→149 정정 (실제 blocklists/domains.txt 파일 기준, 이전 스냅샷 집계 오류 수정)
+- 비고: 도메인 카운트 148개로 정정 (실제 blocklists/domains.txt 파일 기준, 이전 스냅샷의 149 표기는 오류)
 
 ## 차단 운영 포맷 (복붙용)
 
