@@ -1,12 +1,12 @@
-# AMOS IOC Snapshot — 2026-12-17 UTC
+# AMOS IOC Snapshot — 2026-12-18 UTC
 
 ## 수집 상태
-- 페치 성공: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/ (ClickFix OpenCode AI 코딩 에이전트 크립토 캠페인 — Windows/PowerShell 전용, AMOS 명시적 귀속 없음), https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/ (macOS ClickFix 은폐 캠페인 — 기존 IOC 모두 목록에 포함)
-- 페치 차단(EGRESS_BLOCKED): ransom-isac.org (ENOTFOUND), phisheye.com (ENOTFOUND), intel.breakglass.tech (ENOTFOUND)
-- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 79개 (도메인 44 + IP 29 + SHA-256 4 + MD5 2)
-- 비고: 오늘 검색에서 기존 목록에 없는 신규 AMOS IOC 없음. 2026-12-08 Microsoft 보고서(ClickFix/OpenCode AI 에이전트 크립토 캠페인)는 Windows 전용 PowerShell 기반 — AMOS 비귀속으로 목록 제외. ransom-isac.org·phisheye.com·intel.breakglass.tech 차단 지속. 도메인 카운트 148개로 정정 (실제 blocklists/domains.txt 파일 기준, 이전 스냅샷의 149 표기는 오류).
+- 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 ClickFix 도메인 재확인, 모두 기존 목록에 포함)
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.sophos.com (ENOTFOUND)
+- 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 80개 (도메인 45 + IP 29 + SHA-256 4 + MD5 2)
+- 비고: 검색 스니펫에서 barbermoo[.]today 1건만 신규(미검증). Unit42/SANS/Sophos 차단으로 기존 미검증 IOC 승격 불가.
 
-## 활성 C2 도메인 (148)
+## 활성 C2 도메인 (검증: 148 / 미검증: 45)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
 - aforvm[.]com — AMOS 봇 지속성/실행 도메인 (Microsoft 2026-05-06)
 - ai.foqguzz[.]com — AMOS C2 서브도메인, 비서명 디스크 이미지 전달 (Microsoft 2026-02-02)
@@ -156,6 +156,8 @@
 - xeebii[.]com — AMOS 헬퍼 캠페인 전달 도메인 (Microsoft 2026-05-06)
 - yablochnisok[.]com — AMOS 로더 캠페인 전달 도메인 (Microsoft 2026-05-06)
 
+- barbermoo[.]today ⚠️ (미검증) — ThreatFox AMOS C2, 2025-12-31~2026-01-08 (검색 스니펫)
+
 ## 활성 C2 IP (검증: 9 / 미검증: 29)
 - 38.244.158[.]56 — AMOS C2 유출 서버 (/contact 엔드포인트) (Microsoft 2026-05-06)
 - 38.244.158[.]103 — AMOS C2 유출 서버 (/contact 엔드포인트) (Microsoft 2026-05-06)
@@ -251,10 +253,9 @@ Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로�
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지.
 
 ## 이번 실행 변경사항
-- 신규: 없음 (오늘 검색에서 기존 목록 외 신규 AMOS IOC 없음)
+- 신규: barbermoo[.]today ⚠️ (미검증) — ThreatFox AMOS C2, 2025-12-31~2026-01-08 (검색 스니펫)
 - 제거: 없음
 - 승격(미검증→검증): 없음
-- 비고: 도메인 카운트 148개로 정정 (실제 blocklists/domains.txt 파일 기준, 이전 스냅샷의 149 표기는 오류)
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -424,6 +425,9 @@ yablochnisok.com
 ```
 
 ## 출처
+- [Atomic macOS AMOS stealer activity — Unit42](https://unit42.paloaltonetworks.com/atomic-macos-amos-stealer-activity/) — 2026-08 — blocked
+- [Atomic MacOS (AMOS) stealer infection — SANS ISC](https://isc.sans.edu/diary.html?date=2026-08-02) — 2026-08-02 — blocked
+- [Why AMOS matters — Sophos](https://www.sophos.com/en-us/blog/why-amos-matters-the-macos-malware-stealing-data-at-scale) — 2026 — blocked
 - [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — 2026-12-08 — fetched (AMOS 비해당 — Windows/PowerShell/OpenCode AI 에이전트 캠페인, 직접 확인)
 - [From open lures to cloaked gates: How a macOS ClickFix campaign learned to hide](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) — 2026-08-05 — fetched
 - [ClickFix campaign uses fake macOS utilities lures to deliver infostealers](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) — 2026-05-06 — fetched (prior run)
