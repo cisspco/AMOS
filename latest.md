@@ -1,10 +1,10 @@
-# AMOS IOC Snapshot — 2026-12-19 UTC
+# AMOS IOC Snapshot — 2026-12-20 UTC
 
 ## 수집 상태
-- 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 ClickFix 도메인 재확인, 모두 기존 목록에 포함)
-- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.cloudsek.com (ENOTFOUND)
+- 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 ClickFix 도메인 재확인, 모두 기존 검증 목록에 포함)
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.sophos.com, www.cloudsek.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
 - 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 80개 (도메인 45 + IP 29 + SHA-256 4 + MD5 2)
-- 비고: 검색 스니펫에서 barbermoo[.]today 1건만 신규(미검증). Unit42/SANS/Sophos 차단으로 기존 미검증 IOC 승격 불가.
+- 비고: 검색 스니펫(Unit42/SANS: 188[.]166[.]78[.]138, 161[.]35[.]146[.]120, getmacouscloud[.]com, Koi: 91[.]92[.]242[.]30)은 모두 기존 미검증 목록에 있음. 차단된 소스로 인해 승격 불가.
 
 ## 활성 C2 도메인 (검증: 148 / 미검증: 45)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
@@ -253,7 +253,7 @@ Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로�
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지.
 
 ## 이번 실행 변경사항
-- 신규: 없음 (이번 검색 결과는 기존 목록과 중복; 신규 최근 보고 없음)
+- 신규: 없음 (이번 검색 결과는 기존 목록과 중복)
 - 제거: 없음
 - 승격(미검증→검증): 없음
 
