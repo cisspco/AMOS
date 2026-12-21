@@ -1,8 +1,8 @@
-# AMOS IOC Snapshot — 2026-12-20 UTC
+# AMOS IOC Snapshot — 2026-12-21 UTC
 
 ## 수집 상태
 - 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 ClickFix 도메인 재확인, 모두 기존 검증 목록에 포함)
-- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.sophos.com, www.cloudsek.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.sophos.com, socprime.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
 - 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 80개 (도메인 45 + IP 29 + SHA-256 4 + MD5 2)
 - 비고: 검색 스니펫(Unit42/SANS: 188[.]166[.]78[.]138, 161[.]35[.]146[.]120, getmacouscloud[.]com, Koi: 91[.]92[.]242[.]30)은 모두 기존 미검증 목록에 있음. 차단된 소스로 인해 승격 불가.
 
