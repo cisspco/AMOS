@@ -1,11 +1,10 @@
-# AMOS IOC Snapshot — 2026-12-28 UTC
+# AMOS IOC Snapshot — 2026-12-29 UTC
 
 ## 수집 상태
 - 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 도메인 모두 기존 검증 목록에 존재; 보고서는 개별 IOC를 AMOS에 특정 귀속하지 않고 AMOS/MacSync 캠페인으로 서술)
 - 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, socprime.com, www.sophos.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
 - 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 81개 (도메인 46 + IP 29 + SHA-256 4 + MD5 2)
-- 비고(2026-12-28): 신규 검색 스니펫 IOC velvet-otter-glagceis[.]life 1건 추가(미검증). 12월 신규 벤더 보고서 없음(최신 2026-08). Microsoft 2026-08-05 보고서 재페치 성공 — 17개 도메인은 개별 AMOS 귀속 없이 AMOS/MacSync 캠페인 수준 서술(기존 검증 목록 유지). 🔥 없음.
-- 비고(이전): 검색 스니펫의 IOC (188[.]166[.]78[.]138, 161[.]35[.]146[.]120, getmacouscloud[.]com, 91[.]92[.]242[.]30, 45[.]94[.]47[.]204, foqguzz, barbermoo[.]today)는 모두 기존 목록에 존재. 12월 신규 보고서 없음(최신 자료 2026-08). 🔥 없음.
+- 비고(2026-12-29): 신규 IOC 없음. Microsoft 2026-08-05 보고서만 페치 성공(개별 AMOS 귀속 IOC 없음, 기존 검증 목록 유지). 검색 스니펫 IOC(161[.]35[.]146[.]120, 188[.]166[.]78[.]138, getmacouscloud[.]com, 45[.]94[.]47[.]204, 91[.]92[.]242[.]30, barbermoo[.]today, foqguzz)는 모두 기존 목록에 존재. 12월 신규 벤더 보고서 없음(최신 2026-08). 🔥 없음.
 
 ## 활성 C2 도메인 (검증: 148 / 미검증: 46)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
@@ -255,7 +254,7 @@ Microsoft 2026-05-06 분석. 세 가지 별도 캠페인 동시 운영: ①로�
 Microsoft 2026-02-02 분석. 가짜 AI 도구 설치 프로그램으로 위장한 AMOS 배포. alli-ai[.]pro 및 alliai[.]com 도메인, C2 IP 217.119.139[.]117, Trojan:AtomicSteal.F 탐지.
 
 ## 이번 실행 변경사항
-- 신규: velvet-otter-glagceis[.]life ⚠️ (미검증 도메인 1건)
+- 신규: 없음
 - 제거: 없음
 - 승격(미검증→검증): 없음
 
