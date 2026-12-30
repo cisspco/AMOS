@@ -1,10 +1,10 @@
-# AMOS IOC Snapshot — 2026-12-29 UTC
+# AMOS IOC Snapshot — 2026-12-30 UTC
 
 ## 수집 상태
 - 페치 성공: https://microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide (17개 도메인 모두 기존 검증 목록에 존재; 보고서는 개별 IOC를 AMOS에 특정 귀속하지 않고 AMOS/MacSync 캠페인으로 서술)
-- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, socprime.com, www.sophos.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
+- 페치 차단(EGRESS_BLOCKED): unit42.paloaltonetworks.com, isc.sans.edu, www.sophos.com, www.cloudsek.com (ENOTFOUND — 세션 네트워크 허용 목록에 추가 필요)
 - 검증된 IOC: 162개 (도메인 148 + IP 9 + SHA-256 5) / 미검증 IOC: 81개 (도메인 46 + IP 29 + SHA-256 4 + MD5 2)
-- 비고(2026-12-29): 신규 IOC 없음. Microsoft 2026-08-05 보고서만 페치 성공(개별 AMOS 귀속 IOC 없음, 기존 검증 목록 유지). 검색 스니펫 IOC(161[.]35[.]146[.]120, 188[.]166[.]78[.]138, getmacouscloud[.]com, 45[.]94[.]47[.]204, 91[.]92[.]242[.]30, barbermoo[.]today, foqguzz)는 모두 기존 목록에 존재. 12월 신규 벤더 보고서 없음(최신 2026-08). 🔥 없음.
+- 비고(2026-12-30): 신규 IOC 없음. Microsoft 2026-08-05 보고서만 페치 성공(개별 AMOS 귀속 IOC 없음, 기존 검증 목록 유지). 검색 스니펫 IOC(161[.]35[.]146[.]120, 188[.]166[.]78[.]138, getmacouscloud[.]com, barbermoo[.]today, spectrum-ticket[.]net, cf-verifi.pages[.]dev, applemacios[.]com, brewory[.]com)는 모두 기존 목록에 존재. 12월 신규 벤더 보고서 없음(최신 2026-08). 🔥 없음.
 
 ## 활성 C2 도메인 (검증: 148 / 미검증: 46)
 - 0x666[.]info — AMOS 스크립트 캠페인 C2 (Microsoft 2026-05-06)
