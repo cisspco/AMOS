@@ -1,6 +1,6 @@
 # AMOS (Atomic macOS Stealer) IOC Tracker
 
-**Last updated:** 2026-12-30 UTC  
+**Last updated:** 2026-12-31 UTC  
 **Run by:** Daily automated tracker
 
 ## Counts (cumulative, all runs)
